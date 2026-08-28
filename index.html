@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Threads Through Time — Indian Art Timeline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #110c17;
+      --bg-surface: #181220;
+      --bg-panel: #1f1729;
+      --bg-card: #251c31;
+      --ivory: #f5eedf;
+      --ivory-dim: #cfc2ab;
+      --gold: #d4af37;
+      --gold-light: #f3e098;
+      --gold-dim: #8f7425;
+      --vermillion: #b5473a;
+      --vermillion-glow: rgba(181, 71, 58, 0.35);
+      --teal: #3b7468;
+      --line: rgba(212, 175, 55, 0.22);
+      --line-bright: rgba(212, 175, 55, 0.5);
+      --shadow-deep: 0 16px 36px rgba(0, 0, 0, 0.65);
+      --shadow-glow: 0 0 25px rgba(212, 175, 55, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 15% -5%, rgba(59, 116, 104, 0.3), transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(181, 71, 58, 0.22), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(212, 175, 55, 0.12), transparent 60%),
+        var(--bg);
+      color: var(--ivory);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      padding: 56px 24px 36px;
+      text-align: center;
+      position: relative;
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      font-size: 11px;
+      color: var(--gold);
+      margin-bottom: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background: var(--gold-dim);
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: clamp(34px, 5.5vw, 62px);
+      margin: 0 0 14px;
+      letter-spacing: .02em;
+      background: linear-gradient(180deg, #ffffff 10%, #f6ecd8 50%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 4px 30px rgba(212, 175, 55, 0.15);
+    }
+
+    .sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(18px, 2.2vw, 23px);
+      color: var(--ivory-dim);
+      max-width: 660px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    .hint {
+      margin-top: 24px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: .12em;
+      color: var(--gold-light);
+      opacity: 0.85;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .hint span {
+      color: var(--gold);
+    }
+
+    /* ---------- Timeline Section ---------- */
+    .timeline-outer {
+      position: relative;
+      padding: 30px 0 10px;
+    }
+
+    .timeline-scroll {
+      overflow-x: auto;
+      overflow-y: visible;
+      padding: 24px 10px 40px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: var(--gold-dim) rgba(255, 255, 255, 0.05);
+    }
+
+    .timeline-scroll::-webkit-scrollbar {
+      height: 7px;
+    }
+
+    .timeline-scroll::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 4px;
+    }
+
+    .timeline-scroll::-webkit-scrollbar-thumb {
+      background: linear-gradient(90deg, var(--gold-dim), var(--gold), var(--gold-dim));
+      border-radius: 4px;
+    }
+
+    .timeline-track {
+      position: relative;
+      min-width: 1720px;
+      height: 310px;
+    }
+
+    svg.thread {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .thread-path {
+      fill: none;
+      stroke: url(#goldGrad);
+      stroke-width: 2.2;
+      stroke-dasharray: 4 8;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.35));
+    }
+
+    /* ---------- Timeline Node ---------- */
+    .node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      width: 140px;
+      transition: transform .3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      user-select: none;
+    }
+
+    .node .medallion-frame {
+      position: relative;
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dim) 50%, var(--gold));
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.7);
+      transition: all .3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .node .medallion {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #191221;
+      position: relative;
+    }
+
+    .node .medallion img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .35s ease, filter .35s ease;
+      filter: brightness(0.85) contrast(1.08);
+    }
+
+    .node .medallion-badge {
+      position: absolute;
+      bottom: -6px;
+      right: -6px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--gold);
+      color: var(--gold-light);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    .node:hover .medallion-frame,
+    .node.active .medallion-frame {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.25), 0 12px 30px rgba(0, 0, 0, 0.8), 0 0 24px rgba(212, 175, 55, 0.4);
+      background: linear-gradient(135deg, #ffffff, var(--gold), var(--gold-light));
+    }
+
+    .node:hover .medallion img,
+    .node.active .medallion img {
+      transform: scale(1.1);
+      filter: brightness(1.05) contrast(1.12);
+    }
+
+    .node .year {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--gold);
+      margin-top: 14px;
+      letter-spacing: .02em;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    .node .name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 15.5px;
+      text-align: center;
+      margin-top: 3px;
+      line-height: 1.25;
+      color: var(--ivory);
+      transition: color .25s ease;
+    }
+
+    .node:hover .name,
+    .node.active .name {
+      color: var(--gold-light);
+    }
+
+    .node .era {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--ivory-dim);
+      opacity: 0.85;
+      margin-top: 3px;
+    }
+
+    /* ---------- Detail Panel Region ---------- */
+    .panel-region {
+      margin-top: 10px;
+      min-height: 480px;
+      position: relative;
+    }
+
+    .placeholder {
+      text-align: center;
+      padding: 90px 20px;
+      color: var(--ivory-dim);
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 21px;
+      background: rgba(31, 23, 41, 0.45);
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+    }
+
+    .panel {
+      display: none;
+      background: linear-gradient(165deg, rgba(35, 26, 47, 0.95), rgba(21, 15, 29, 0.98));
+      border: 1px solid var(--line-bright);
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-deep), 0 0 40px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(12px);
+      animation: reveal .45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .panel.show {
+      display: grid;
+      grid-template-columns: 440px 1fr;
+    }
+
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.99);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Inner gold filigree corner borders */
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid var(--gold-dim);
+      pointer-events: none;
+      opacity: .35;
+      border-radius: 4px;
+    }
+
+    /* Panel Art Column */
+    .panel-art-column {
+      position: relative;
+      background: radial-gradient(circle at 40% 30%, rgba(212, 175, 55, 0.12), transparent 70%), #120c18;
+      border-right: 1px solid var(--line);
+      padding: 36px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .image-container {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 1 / 1;
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.75), 0 0 0 1px var(--line-bright);
+      transition: transform .35s ease, box-shadow .35s ease;
+      background: #0d0912;
+    }
+
+    .image-container:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.85), 0 0 20px rgba(212, 175, 55, 0.35);
+    }
+
+    .image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .image-container:hover img {
+      transform: scale(1.06);
+    }
+
+    .image-overlay-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(18, 12, 24, 0.85);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: .05em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+      opacity: 0.9;
+      transition: opacity .25s ease;
+    }
+
+    .image-container:hover .image-overlay-badge {
+      opacity: 1;
+      background: rgba(30, 20, 42, 0.95);
+    }
+
+    .artwork-caption {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--ivory-dim);
+      opacity: 0.8;
+      text-align: center;
+      letter-spacing: .04em;
+    }
+
+    /* Panel Body Column */
+    .panel-body {
+      padding: 40px 44px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .panel-nav-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      color: var(--ivory-dim);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 6px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all .2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: rgba(212, 175, 55, 0.12);
+      border-color: var(--gold);
+      color: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .panel-counter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--gold);
+      letter-spacing: .12em;
+    }
+
+    .panel-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--teal);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .panel-eyebrow .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+    }
+
+    .panel-body h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(24px, 2.8vw, 34px);
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .panel-meta {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: var(--gold-light);
+      font-size: 17.5px;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .panel-body p {
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: var(--ivory-dim);
+      margin: 0 0 16px;
+    }
+
+    .panel-body p strong {
+      color: var(--ivory);
+      font-weight: 600;
+      letter-spacing: .01em;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      background: rgba(212, 175, 55, 0.05);
+      border-radius: 20px;
+      color: var(--gold-light);
+      letter-spacing: .04em;
+      transition: all .2s ease;
+    }
+
+    .tag:hover {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.12);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      color: var(--ivory-dim);
+      font-size: 16px;
+      cursor: pointer;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      z-index: 10;
+      transition: all .2s ease;
+    }
+
+    .close-btn:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.15);
+      transform: scale(1.08);
+    }
+
+    /* ---------- Lightbox Modal ---------- */
+    .lightbox-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 6, 14, 0.94);
+      backdrop-filter: blur(16px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      transition: opacity .3s ease;
+    }
+
+    .lightbox-modal.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .lightbox-card {
+      position: relative;
+      max-width: 860px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #171120;
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 35px rgba(212, 175, 55, 0.3);
+      animation: modalZoom .3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes modalZoom {
+      from {
+        transform: scale(0.92);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .lightbox-card img {
+      max-width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 4px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .lightbox-info {
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .lightbox-title {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .lightbox-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--gold);
+      letter-spacing: .05em;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -16px;
+      right: -16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #171120;
+      border: 1.5px solid var(--gold);
+      color: var(--ivory);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+      transition: all .2s ease;
+    }
+
+    .lightbox-close:hover {
+      background: var(--gold);
+      color: #110c17;
+      transform: scale(1.1);
+    }
+
+    /* ---------- Responsive Layout ---------- */
+    @media (max-width: 960px) {
+      .panel.show {
+        grid-template-columns: 1fr;
+      }
+
+      .panel-art-column {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        padding: 30px 24px;
+      }
+
+      .image-container {
+        max-width: 300px;
+      }
+
+      .panel-body {
+        padding: 30px 24px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 40px 16px 24px;
+      }
+
+      .wrap {
+        padding: 0 16px 60px;
+      }
+
+      .panel-body h2 {
+        font-size: 22px;
+      }
+
+      .panel-meta {
+        font-size: 15px;
+      }
+
+      .panel-body p {
+        font-size: 14.5px;
+      }
+    }
+
+    footer {
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--gold-dim);
+      letter-spacing: .08em;
+      padding: 48px 20px 20px;
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="eyebrow">A Visual Survey · Circa 2500 BCE — 1970 CE</div>
+    <h1>Threads Through Time</h1>
+    <p class="sub">Ten masterworks, four millennia of hand and eye — an interactive journey through the landmark artifacts of Indian art history.</p>
+    <div class="hint"><span>◆</span> Scroll along the thread · click any medallion to explore <span>◆</span></div>
+  </header>
+
+  <div class="wrap">
+    <!-- Timeline Section -->
+    <div class="timeline-outer">
+      <div class="timeline-scroll" id="timelineScroll">
+        <div class="timeline-track" id="track">
+          <svg class="thread" viewBox="0 0 1720 310" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#8a742a" />
+                <stop offset="30%" stop-color="#d4af37" />
+                <stop offset="70%" stop-color="#f3e098" />
+                <stop offset="100%" stop-color="#8a742a" />
+              </linearGradient>
+            </defs>
+            <path class="thread-path" d="M 50 155 Q 230 75, 410 155 T 770 155 T 1130 155 T 1490 155 T 1670 155" />
+          </svg>
+          <!-- Timeline nodes injected dynamically by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Detail Panel Region -->
+    <div class="panel-region" id="panelRegion">
+      <div class="placeholder" id="placeholder">Select an artifact medallion above to begin the visual journey.</div>
+      <div class="panel" id="panel">
+        <button class="close-btn" id="closeBtn" aria-label="Close detail panel">✕</button>
+
+        <div class="panel-art-column">
+          <div class="image-container" id="panelImageContainer" title="Click to view full high-resolution artwork">
+            <img id="panelImg" src="" alt="Artifact Artwork">
+            <div class="image-overlay-badge">
+              <span>🔍</span> Enlarge
+            </div>
+          </div>
+          <div class="artwork-caption" id="panelArtCaption"></div>
+        </div>
+
+        <div class="panel-body">
+          <div>
+            <div class="panel-nav-controls">
+              <button class="nav-btn" id="prevBtn">← Previous Era</button>
+              <div class="panel-counter" id="panelCounter">1 / 10</div>
+              <button class="nav-btn" id="nextBtn">Next Era →</button>
+            </div>
+
+            <div class="panel-eyebrow">
+              <span id="panelEra"></span>
+              <span class="dot"></span>
+              <span id="panelYear"></span>
+            </div>
+
+            <h2 id="panelName"></h2>
+            <div class="panel-meta" id="panelMeta"></div>
+
+            <p id="panelDesc"></p>
+            <p id="panelContext"></p>
+          </div>
+
+          <div class="tags" id="panelTags"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal for High-Resolution Art Viewing -->
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true">
+    <div class="lightbox-card">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close Lightbox">✕</button>
+      <img id="lightboxImg" src="" alt="Full view artifact">
+      <div class="lightbox-info">
+        <div class="lightbox-title" id="lightboxTitle"></div>
+        <div class="lightbox-meta" id="lightboxMeta"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Threads Through Time · Comprehensive Visual Survey of Indian Masterpieces · Curated high-resolution museum archival records
+  </footer>
+
+  <script>
+    const artifacts = [
+      {
+        id: 1, x: 70, y: 165, year: "c. 2500 BCE", era: "Indus Valley",
+        name: "The Dancing Girl of Mohenjo-daro",
+        medium: "Bronze, lost-wax casting · 10.5 cm · National Museum, New Delhi",
+        image: "images/01_dancing_girl.jpg",
+        caption: "Lost-wax cast bronze statuette · Mohenjo-daro",
+        desc: "A small bronze figure of a confident young woman, cast solid using the lost-wax method (*cire perdue*) — one of the earliest masterworks of metallurgy in human history. Her proud stance, hand on hip, head tilted back, and bangles stacked to the shoulder, reads as startlingly modern and poised.",
+        context: "Excavated from the ruins of Mohenjo-daro in the Indus River valley, she predates almost every other major classical artwork in South Asia by over two millennia. The craftsmanship demonstrates an advanced urban civilization with leisure, sophisticated metal foundry techniques, and figurative aesthetics long before the Vedic period.",
+        tags: ["Harappan Civilization", "Lost-wax Casting", "Bronze Metallurgy", "Urban Bronze Age"]
+      },
+      {
+        id: 2, x: 245, y: 105, year: "c. 250 BCE", era: "Mauryan",
+        name: "The Lion Capital of Ashoka",
+        medium: "Polished Chunar sandstone · Sarnath Museum",
+        image: "images/02_ashoka_lion.jpg",
+        caption: "Polished sandstone pillar capital · Sarnath",
+        desc: "Four majestic addorsed lions standing back-to-back atop a circular abacus carved with a galloping horse, roaring lion, bull, and elephant, interspersed with 24-spoked dharma wheels. The surface gleams with the legendary 'Mauryan polish', a glassy, mirror-like finish carved from a single block of yellow-buff sandstone.",
+        context: "Commissioned by the Buddhist Emperor Ashoka the Great to mark the deer park at Sarnath where Gautama Buddha delivered his first sermon (*Dharmachakrapravartana*). Adopted in 1950 as the official State Emblem of the Republic of India, the capital remains a timeless symbol of peace, righteousness, and sovereign power.",
+        tags: ["Mauryan Empire", "Emperor Ashoka", "Buddhist Art", "State Emblem of India"]
+      },
+      {
+        id: 3, x: 420, y: 165, year: "c. 475 CE", era: "Gupta",
+        name: "The Bodhisattva Padmapani, Ajanta",
+        medium: "Fresco-secco mural · Cave 1, Ajanta Caves",
+        image: "images/03_padmapani.jpg",
+        caption: "Cave wall tempera mural · Cave 1, Ajanta",
+        desc: "A serene, compassionate Bodhisattva holding a delicate blue lotus (*padma*), painted with mineral tempera upon dry lime-plaster rock. Fluid calligraphic linework, naturalistic anatomical modeling, downcast contemplative eyes, and intricate pearled diadems mark the technical and spiritual summit of Gupta classical painting.",
+        context: "Painted deep within a horseshoe-shaped volcanic gorge along the Waghora River, the Ajanta monastery caves flourished during the Harishena Vakataka-Gupta era. Concealed under dense jungle vines for over a millennium, they were accidentally re-encountered by a hunting party in 1819, preserving the pinnacle of ancient Asian painting.",
+        tags: ["Ajanta Caves", "Gupta Golden Age", "Mural Painting", "Buddhist Iconography"]
+      },
+      {
+        id: 4, x: 595, y: 105, year: "c. 1050 CE", era: "Chola",
+        name: "Nataraja, Lord of the Dance",
+        medium: "Cast bronze icon · Chola Dynasty, Thanjavur",
+        image: "images/04_chola_nataraja.jpg",
+        caption: "Processional bronze icon · Tamil Nadu",
+        desc: "Shiva performs the *Ananda Tandava* (Cosmic Dance of Bliss) within a halo of roaring flames (*prabhavali*). His right hand sounds the hourglass drum (*damaru*) of primordial creation; his left holds the cosmic fire (*agni*) of dissolution. His foot tramples *Apasmara*, the dwarf demon of ignorance, while his dreadlocks whirl outwards.",
+        context: "Cast for joyous outdoor temple processions by the master sculptors of the Chola empire, this dynamic circular composition solved sculptural balance and kinetic movement in a way never before achieved. Modern art pioneer Auguste Rodin celebrated it as one of humanity's absolute summits of sculptural rhythm.",
+        tags: ["Chola Bronzes", "Shaivism", "Sacred Geometry", "Cosmic Dance"]
+      },
+      {
+        id: 5, x: 770, y: 165, year: "c. 1250 CE", era: "Eastern Ganga",
+        name: "The Wheel of the Konark Sun Temple",
+        medium: "Carved khondalite sandstone · 3m diameter · Konark, Odisha",
+        image: "images/05_konark_wheel.jpg",
+        caption: "Monumental stone chariot wheel · Surya Deula, Konark",
+        desc: "One of 24 monumental chariot wheels carved into the high stone plinth of King Narasimhadeva I's Sun Temple. Each wheel serves as a precise astronomical sundial where the shadow of the central hub across the eight major and eight minor spokes calculates time down to the exact minute.",
+        context: "Conceived on a colossal scale as the ocean-facing chariot of the sun god Surya drawn by seven spirited stone horses, the Konark temple pushed medieval Odishan architectural engineering to its absolute limits, standing as a triumph of stone masonry, erotic sculpture, and celestial mathematics.",
+        tags: ["Konark Sun Temple", "Odishan Architecture", "Khondalite Carving", "Astronomical Sundial"]
+      },
+      {
+        id: 6, x: 945, y: 105, year: "1590s CE", era: "Mughal",
+        name: "A Folio from the Akbarnama",
+        medium: "Opaque watercolour and real gold leaf on paper · Imperial Atelier",
+        image: "images/06_akbarnama.jpg",
+        caption: "Imperial manuscript illumination · Akbar's Atelier",
+        desc: "A breathtakingly complex court scene from the official illustrated biography of Emperor Akbar. Crafted by master atelier painters working in relay — master draughtsmen sketching the composition, portrait specialists rendering lifelike facial features, and illuminators layering burnished gold and lapis lazuli.",
+        context: "Under Akbar's direct patronage, the imperial Mughal workshop forged a brilliant synthesis of Persian miniature geometry, indigenous Indian emotional palette and dynamic naturalism, and European perspective introduced by visiting embassies and Jesuit missions.",
+        tags: ["Mughal Miniatures", "Akbarnama", "Imperial Atelier", "Gold Leaf Illumination"]
+      },
+      {
+        id: 7, x: 1120, y: 165, year: "c. 1780 CE", era: "Pahari (Kangra)",
+        name: "Radha and Krishna in the Groves",
+        medium: "Miniature gouache on wasli paper · Kangra School",
+        image: "images/07_kangra_painting.jpg",
+        caption: "Pahari miniature painting · Himachal Pradesh",
+        desc: "A lyrical, tender composition capturing the divine lovers Radha and Krishna sheltered beneath flowering Kadamba trees beside the Yamuna River, illustrating the mystical poetry of Jayadeva's *Gita Govinda*. Rendered with delicate brushwork, almond eyes, luminous skin tones, and deep emotional sensitivity.",
+        context: "Flourishing in the secluded Himalayan foothill valleys (Kangra, Guler, Basohli), Pahari painting arose as Mughal court artists migrated to royal hill states, softening imperial court formality into an intensely intimate, pastoral devotion (*Bhakti*) bathed in lush mountain flora.",
+        tags: ["Pahari Painting", "Kangra School", "Bhakti Movement", "Gita Govinda"]
+      },
+      {
+        id: 8, x: 1295, y: 105, year: "c. 1800–1820 CE", era: "Company School",
+        name: "A Botanical Study, Company School",
+        medium: "Naturalist watercolour & ink on European paper",
+        image: "images/08_company_botanical.jpg",
+        caption: "Natural history study on paper · Calcutta / Patna atelier",
+        desc: "An exquisitely observed scientific study of indigenous Indian flora (*Bengal Arum / Typhonium*). Indian painters trained in miniature precision employed English watercolors and European botanical taxonomical conventions to record leaves, seed pods, and root structures with extraordinary naturalistic fidelity.",
+        context: "As the British East India Company established hegemony, Indian artists from displaced royal ateliers took up commissions for European botanists, civil servants, and patrons like Lady Impey, creating a unique cross-cultural genre of natural history albums and ethnographic studies.",
+        tags: ["Company Style", "Botanical Illustration", "Scientific Documentation", "Colonial History"]
+      },
+      {
+        id: 9, x: 1470, y: 165, year: "c. 1890 CE", era: "Bengal Renaissance & Print Era",
+        name: "A Ravi Varma Press Oleograph",
+        medium: "Chromolithograph print after oil painting · Lonavala Press",
+        image: "images/09_ravi_varma.jpg",
+        caption: "Fine chromolithograph oleograph · Raja Ravi Varma Press",
+        desc: "Raja Ravi Varma's iconic portrayal of mythological heroine Shakuntala pretending to remove a thorn from her foot while looking back affectionately at King Dushyanta. Varma applied European academic realism, oil technique, and theatrical lighting to Indian epic and puranic literature.",
+        context: "By setting up India's first modern color steam printing press in Bombay and Lonavala in 1894, Ravi Varma democratized sacred and heroic art, distributing thousands of affordable, vivid oleographs into temples and households across the subcontinent and establishing a pan-Indian visual vocabulary.",
+        tags: ["Raja Ravi Varma", "Chromolithography", "Academic Realism", "Visual Democratization"]
+      },
+      {
+        id: 10, x: 1640, y: 105, year: "1930s–1950s CE", era: "Modern Indian Art",
+        name: "Modern Canvas — Group of Three Girls",
+        medium: "Oil on canvas · National Gallery of Modern Art, New Delhi",
+        image: "images/10_modern_canvas.jpg",
+        caption: "Oil on canvas masterpiece · Amrita Sher-Gil & Modern Pioneers",
+        desc: "Three contemplative young women draped in earthy vermillion, ochre, and deep crimson saris, painted with poignant psychological depth and bold structural simplification. The masterpiece (*Group of Three Girls*, 1935) marked the decisive arrival of modernism on Indian soil.",
+        context: "Trained at the École des Beaux-Arts in Paris and returning to India with a passionate commitment to depict the dignity and silent melancholy of ordinary Indian lives, Amrita Sher-Gil's breakthrough paved the way for the Post-Independence Progressive Artists' Group (Husain, Souza, Raza) to define a sovereign, international modernist idiom.",
+        tags: ["Amrita Sher-Gil", "Modern Indian Art", "Post-Colonial Modernism", "NGMA Collection"]
+      }
+    ];
+
+    const track = document.getElementById('track');
+    let currentActiveId = 1;
+
+    // Render Timeline Nodes
+    artifacts.forEach(a => {
+      const node = document.createElement('div');
+      node.className = 'node';
+      node.style.left = a.x + 'px';
+      node.style.top = a.y + 'px';
+      node.dataset.id = a.id;
+      node.id = `node-${a.id}`;
+      node.innerHTML = `
+        <div class="medallion-frame">
+          <div class="medallion">
+            <img src="${a.image}" alt="${a.name}" loading="lazy">
+          </div>
+          <div class="medallion-badge">${a.id}</div>
+        </div>
+        <div class="year">${a.year}</div>
+        <div class="name">${a.name.split(',')[0].split(' — ')[0].split(' of ')[0]}</div>
+        <div class="era">${a.era}</div>
+      `;
+
+      node.addEventListener('click', () => openPanel(a.id));
+      node.setAttribute('tabindex', '0');
+      node.setAttribute('role', 'button');
+      node.setAttribute('aria-label', `${a.name}, ${a.era}, ${a.year}`);
+      node.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openPanel(a.id);
+        }
+      });
+      track.appendChild(node);
+    });
+
+    const panel = document.getElementById('panel');
+    const placeholder = document.getElementById('placeholder');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function openPanel(id) {
+      const a = artifacts.find(x => x.id === id);
+      if (!a) return;
+      currentActiveId = id;
+
+      // Update active medallion state
+      document.querySelectorAll('.node').forEach(n => {
+        const isActive = Number(n.dataset.id) === id;
+        n.classList.toggle('active', isActive);
+        if (isActive) {
+          // Scroll timeline to center the active node smoothly
+          const scrollContainer = document.getElementById('timelineScroll');
+          const nodeLeft = a.x;
+          const containerWidth = scrollContainer.clientWidth;
+          scrollContainer.scrollTo({
+            left: nodeLeft - containerWidth / 2,
+            behavior: 'smooth'
+          });
+        }
+      });
+
+      // Update panel contents
+      document.getElementById('panelEra').textContent = a.era;
+      document.getElementById('panelYear').textContent = a.year;
+      document.getElementById('panelName').textContent = a.name;
+      document.getElementById('panelMeta').textContent = a.medium;
+      document.getElementById('panelDesc').innerHTML = a.desc;
+      document.getElementById('panelContext').innerHTML = '<strong>Historical Significance — </strong>' + a.context;
+      
+      const panelImg = document.getElementById('panelImg');
+      panelImg.src = a.image;
+      panelImg.alt = a.name;
+      document.getElementById('panelArtCaption').textContent = a.caption;
+
+      document.getElementById('panelTags').innerHTML = a.tags.map(t => `<span class="tag">${t}</span>`).join('');
+      document.getElementById('panelCounter').textContent = `${a.id} / ${artifacts.length}`;
+
+      // Update Nav Buttons
+      prevBtn.disabled = a.id === 1;
+      nextBtn.disabled = a.id === artifacts.length;
+
+      placeholder.style.display = 'none';
+      panel.classList.add('show');
+
+      // Scroll to panel on mobile devices
+      if (window.innerWidth < 900) {
+        document.getElementById('panelRegion').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    // Nav button event listeners
+    prevBtn.addEventListener('click', () => {
+      if (currentActiveId > 1) {
+        openPanel(currentActiveId - 1);
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (currentActiveId < artifacts.length) {
+        openPanel(currentActiveId + 1);
+      }
+    });
+
+    // Close panel
+    document.getElementById('closeBtn').addEventListener('click', () => {
+      panel.classList.remove('show');
+      placeholder.style.display = 'block';
+      document.querySelectorAll('.node').forEach(n => n.classList.remove('active'));
+    });
+
+    // Lightbox Modal Handling
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxMeta = document.getElementById('lightboxMeta');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    document.getElementById('panelImageContainer').addEventListener('click', () => {
+      const a = artifacts.find(x => x.id === currentActiveId);
+      if (!a) return;
+      lightboxImg.src = a.image;
+      lightboxImg.alt = a.name;
+      lightboxTitle.textContent = a.name;
+      lightboxMeta.textContent = `${a.era} · ${a.year} · ${a.medium}`;
+      lightboxModal.classList.add('active');
+    });
+
+    function closeLightbox() {
+      lightboxModal.classList.remove('active');
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+
+    // Keyboard navigation (Arrow keys & Escape)
+    window.addEventListener('keydown', (e) => {
+      if (lightboxModal.classList.contains('active')) {
+        if (e.key === 'Escape') closeLightbox();
+        return;
+      }
+      if (panel.classList.contains('show')) {
+        if (e.key === 'ArrowRight' && currentActiveId < artifacts.length) {
+          openPanel(currentActiveId + 1);
+        } else if (e.key === 'ArrowLeft' && currentActiveId > 1) {
+          openPanel(currentActiveId - 1);
+        } else if (e.key === 'Escape') {
+          panel.classList.remove('show');
+          placeholder.style.display = 'block';
+          document.querySelectorAll('.node').forEach(n => n.classList.remove('active'));
+        }
+      }
+    });
+
+    // Open first artifact by default
+    openPanel(1);
+  </script>
+</body>
+
+</html>
